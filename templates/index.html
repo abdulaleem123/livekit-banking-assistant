@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Bank Onboarding – Token Helper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+      input, button { font-size: 1rem; padding: .5rem; }
+      pre { background: #f5f5f7; padding: 1rem; border-radius: .5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Bank Onboarding – Token Helper</h1>
+    <p>This page fetches a LiveKit token from <code>/getToken</code> so you can test joins or copy into other clients.</p>
+
+    <div>
+      <label>Display name:
+        <input id="name" value="Tester" />
+      </label>
+      <label style="margin-left:1rem;">Room (optional):
+        <input id="room" placeholder="leave empty for new room"/>
+      </label>
+      <button id="go">Get Token</button>
+    </div>
+
+    <h3>Result</h3>
+    <pre id="out">Click "Get Token".</pre>
+
+    <script>
+      document.getElementById('go').onclick = async () => {
+        const name = document.getElementById('name').value || 'Tester';
+        const room = document.getElementById('room').value || '';
+        const url = room ? `/getToken?name=${encodeURIComponent(name)}&room=${encodeURIComponent(room)}`
+                         : `/getToken?name=${encodeURIComponent(name)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        document.getElementById('out').textContent = JSON.stringify(json, null, 2);
+      };
+    </script>
+  </body>
+</html>
